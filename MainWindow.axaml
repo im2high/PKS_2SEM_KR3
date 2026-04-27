@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HttpMonitor.MainWindow"
+        Title="HTTP Monitor"
+        Width="900" Height="700">
+
+    <TabControl>
+        <TabItem Header="Сервер">
+            <ScrollViewer>
+                <StackPanel Margin="10" Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock VerticalAlignment="Center">Порт:</TextBlock>
+                        <TextBox x:Name="PortTextBox" Text="8080" Width="100" />
+                        <Button x:Name="StartStopButton" Click="StartStopButton_Click" Content="Запустить сервер" />
+                        <TextBlock x:Name="ServerStatusText" VerticalAlignment="Center">Статус: Остановлен</TextBlock>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock VerticalAlignment="Center">Статистика:</TextBlock>
+                        <TextBlock x:Name="StatsText" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <TextBlock>Логи сервера:</TextBlock>
+                    <TextBox x:Name="LogTextBox" IsReadOnly="True" Height="400" 
+                             AcceptsReturn="True" TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="Клиент">
+            <ScrollViewer>
+                <StackPanel Margin="10" Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock VerticalAlignment="Center">URL:</TextBlock>
+                        <TextBox x:Name="UrlTextBox" Text="http://localhost:8080/" Width="400" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock VerticalAlignment="Center">Метод:</TextBlock>
+                        <ComboBox x:Name="MethodComboBox" SelectedIndex="0">
+                            <ComboBoxItem>GET</ComboBoxItem>
+                            <ComboBoxItem>POST</ComboBoxItem>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock>Тело запроса (JSON):</TextBlock>
+                        <TextBox x:Name="RequestBodyTextBox" Height="100" 
+                                 AcceptsReturn="True" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Button x:Name="SendButton" Click="SendButton_Click" Content="Отправить запрос" />
+
+                    <TextBlock>Ответ:</TextBlock>
+                    <TextBox x:Name="ResponseTextBox" IsReadOnly="True" Height="200" 
+                             AcceptsReturn="True" TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
